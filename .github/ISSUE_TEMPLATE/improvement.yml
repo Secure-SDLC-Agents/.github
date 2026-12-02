@@ -1,0 +1,33 @@
+name: Improvement or new control
+description: Suggest a new control, check, agent capability or documentation change.
+title: "feat: "
+labels: ["enhancement", "triage"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is missing or hard today? Who is affected?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposal
+      description: What should change? Name the plugin and, if you know it, the control ID (for example `IAC-007`).
+    validations:
+      required: true
+  - type: textarea
+    id: standards
+    attributes:
+      label: Standards and references
+      description: Related standards or guidance, for example OWASP ASVS 5.0, CIS, NIST SSDF, SLSA, AWS Well-Architected.
+  - type: dropdown
+    id: enforcement
+    attributes:
+      label: Where should it be enforced?
+      options:
+        - Agent guidance only
+        - Agent and CI gate
+        - CI gate only
+        - Not sure

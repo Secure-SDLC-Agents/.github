@@ -1,0 +1,61 @@
+name: Bug report
+description: An agent, skill, command, hook, script or workflow does not behave as documented.
+title: "bug: "
+labels: ["bug", "triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for the report. **Do not paste secrets, tokens, account IDs, hostnames, IP addresses or private code.** Security vulnerabilities go through SECURITY.md, not here.
+  - type: input
+    id: plugin
+    attributes:
+      label: Plugin and version
+      description: For example `appsec 0.3.1`, or the commit SHA.
+      placeholder: appsec 0.3.1
+    validations:
+      required: true
+  - type: input
+    id: claude-code
+    attributes:
+      label: Claude Code version
+      description: Output of `claude --version`.
+    validations:
+      required: true
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - Subagent
+        - Skill
+        - Command
+        - Hook
+        - Helper script (bin/ or scripts/)
+        - Reusable workflow or policy
+        - Marketplace or installation
+        - Documentation
+    validations:
+      required: true
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what happened instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: A minimal, redacted example. Include the relevant part of `.sdlc/profile.yaml` if it matters.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I removed secrets, private names and identifiers from this report.
+          required: true
+        - label: This is not a security vulnerability (those go through SECURITY.md).
+          required: true
